@@ -1,0 +1,15 @@
+<header>
+    <h1><a href="/">College Students</a></h1>
+</header>
+
+<a href="{% url 'post_new' %}" class="top-menu">
+    {% include './icons/bootstrap-icons-1.11.3/file-earmark-plus.svg' %}
+</a>
+
+{% for profile in profiles %}
+    <article>
+        <h2><a href="">{{ profile.userName }}</a></h2>
+        <p>{{ profile.description|linebreaksbr }}</p>
+        <time>published: {{ profile.published_date }}</time>
+    </article>
+{% endfor %}

@@ -15,7 +15,7 @@ class Profile(models.Model):
     description = models.TextField()
     tags = models.ManyToManyField(Tags)
     created_date = models.DateTimeField(default=timezone.now)
-    published_date = models.DateTimeField(blank=True, null=True)
+    published_date = models.DateTimeField(blank=True, null=False)
 
     def publish(self):
         self.published_date = timezone.now()

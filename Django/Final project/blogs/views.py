@@ -1,4 +1,18 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
+from django.utils import timezone
+from .forms import ProfileMaker
+from .models import Profile
 
 def post_list(request):
-    return render(request, 'blog/post_list.html', {})
+    profiles = Profile.objects.all()
+    return render(request, 'blog/post_list.html', {'profiles': profiles})
+
+
+def post_detail(request, pk):
+    profiles = get_object_or_404(Profile, pk=pk)
+    return render(request, 'blog/post_detail.html', {'profiles': profiles})
+
+
+def post_new(request):
+    form = ProfileMaker()
+    return render(request, 'blog/post_edit.html', {'form': form})
