@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.utils import timezone
-from .forms import ProfileMaker
+from .forms import ProfileMaker, ProfileTagFilter
 from .models import Profile
 
 def post_list(request):
@@ -26,3 +26,10 @@ def post_new(request):
     else:
         form = ProfileMaker()
     return render(request, 'blog/post_edit.html', {'form': form})
+
+
+def filter(request):
+    if request.method == "GET":
+       checks = ProfileTagFilter(request.GET)
+
+    return render(request, 'blog/filter.html', {'checks': checks})

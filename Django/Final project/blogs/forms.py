@@ -8,3 +8,7 @@ class ProfileMaker(forms.ModelForm):
         model = Profile
         fields = ('userName', 'description', 'tags')
         widgets = {'tags': forms.CheckboxSelectMultiple()}
+
+
+class ProfileTagFilter(forms.Form):
+    tags = forms.ModelMultipleChoiceField(queryset=Tags.objects.all(), widget=forms.CheckboxSelectMultiple())

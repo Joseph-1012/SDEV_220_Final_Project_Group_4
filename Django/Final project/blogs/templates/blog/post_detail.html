@@ -11,7 +11,7 @@
         <p>{{ profiles.description|linebreaksbr }}</p>
          <label class="tags-look">
         {% for tag in profiles.tags.all %}
-                {{ tag.name }}
+                |{{ tag.name }} 
         {% endfor %}
         </label>
     </article>
