@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <article class="profile">
+        {% if profiles.published_date %}
+            <time class="date">
+                {{ profiles.published_date }}
+            </time>
+        {% endif %}
+        <h2>{{ profiles.userName }}</h2>
+        <p>{{ profiles.description|linebreaksbr }}</p>
+         <label class="tags-look">
+        {% for tag in profiles.tags.all %}
+                {{ tag.name }}
+        {% endfor %}
+        </label>
+    </article>
+{% endblock %}

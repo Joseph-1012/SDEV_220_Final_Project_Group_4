@@ -14,5 +14,15 @@ def post_detail(request, pk):
 
 
 def post_new(request):
-    form = ProfileMaker()
+    if request.method == "POST":
+        form = ProfileMaker(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.userName = request.user
+            post.published_date = timezone.now()
+            post.save()
+            form.save_m2m()
+            return redirect('post_detail', pk=post.pk)
+    else:
+        form = ProfileMaker()
     return render(request, 'blog/post_edit.html', {'form': form})
