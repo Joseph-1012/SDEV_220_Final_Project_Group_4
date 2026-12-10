@@ -29,7 +29,19 @@ def post_new(request):
 
 
 def filter(request):
-    if request.method == "GET":
-       checks = ProfileTagFilter(request.GET)
+    form = ProfileTagFilter()
+    return render(request, 'blog/filter.html', {'checks': form})
 
-    return render(request, 'blog/filter.html', {'checks': checks})
+
+def filtered_list(request):
+    form = ProfileTagFilter(request.GET)
+    if form.is_valid():
+        data = form.cleaned_data['tags']
+
+        profiles = Profile.objects.all()
+        for dat in data :
+            profiles = profiles.filter(tags=dat)
+        return render(request, 'blog/filtered_list.html', {'filtered': profiles}) 
+    else:
+        profiles = Profile.objects.all()
+    return render(request, 'blog/filtered_list.html', {'filtered': profiles})   
