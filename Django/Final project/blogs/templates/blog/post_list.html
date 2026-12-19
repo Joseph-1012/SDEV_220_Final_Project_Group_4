@@ -6,8 +6,9 @@
             <time class="date">
                 {{ profile.published_date }}
             </time>
-            <h2><a href="{% url 'post_detail' pk=profile.pk %}">{{ profile.userName }}</a></h2>
+            <h2><a class="user-name" href="{% url 'post_detail' pk=profile.pk %}">{{ profile.userName }}</a></h2>
             <p>{{ profile.description|linebreaksbr }}</p>
+            <a href="{% url 'post_detail' pk=profile.pk %}">Offers: {{ profiles.offers.count }}</a>
         </article>
     {% endfor %}
 {% endblock %}

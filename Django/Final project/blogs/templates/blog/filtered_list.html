@@ -4,10 +4,13 @@
     {% for profile in filtered %}
         <article class="profile">
             <time class="date">
-                {{ profile.published_date }}
+                {{ profile.createDate }}
             </time>
-            <h2><a href="{% url 'post_detail' pk=profile.pk %}">{{ profile.userName }}</a></h2>
+            <h2><a class="user-name" href="{% url 'post_detail' pk=profile.pk %}">{{ profile.userName }}</a></h2>
             <p>{{ profile.description|linebreaksbr }}</p>
+            <a href="{% url 'post_detail' pk=profile.pk %}">Offers: {{ profiles.offers.count }}</a>
         </article>
+        {% empty %}
+        <p> Oh no! No profiles match what you're looking for.</p>
     {% endfor %}
 {% endblock %}

@@ -2,9 +2,9 @@
 
 {% block content %}
     <article class="profile">
-        {% if profiles.published_date %}
+        {% if profiles.createDate %}
             <time class="date">
-                {{ profiles.published_date }}
+                {{ profiles.createDate }}
             </time>
         {% endif %}
         <h2>{{ profiles.userName }}</h2>
@@ -14,6 +14,25 @@
                 {{ tag.name }}
         </label>
         {% endfor %}
+
+        <form method="POST" action="{% url 'profile_remove' pk=profiles.pk %}">{% csrf_token %}
+            <button type="submit" class="btn btn-secondary"> {% include './icons/bootstrap-icons-1.11.3/trash-fill.svg' %}
+        </button>
+        </form>
+   
         
     </article>
+    <a class="btn btn-secondary" role="button" href="{% url 'send_offer_to_profile' pk=profiles.pk %}">Send Offer</a>
+    {% for offer in profiles.offers.all %}
+    {% if user.is_authenticated %}
+    <div class="offer">
+        <div class="date">
+            {{ offer.createDate }}
+        </div>
+        <strong><a href="{% url 'offer_detail' pk=offer.pk %}"> {{ offer.companyName }} </a></strong>
+    </div>
+    {% endif %}
+{% empty %}
+    <p>No job offers for this student </p>
+{% endfor %}
 {% endblock %}
