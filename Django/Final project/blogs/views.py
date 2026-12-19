@@ -1,9 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.utils import timezone
-from .forms import ProfileMaker, ProfileTagFilter, OfferForm, CompanyOffer
-from .models import Profile
+from .forms import ProfileMaker, ProfileTagFilter, OfferForm
+from .models import Profile, CompanyOffer
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import logout
 
 
 def post_list(request):
