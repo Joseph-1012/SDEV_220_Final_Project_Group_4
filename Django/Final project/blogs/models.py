@@ -2,7 +2,9 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-
+#run the command for value, label, in Tags.tags:
+#                      Tags.objects.get_or_create(name=value)
+#in a python django terminal to create tags
 class Tags(models.Model):
 
     tags = (("Freshmen", "Freshmen"),
