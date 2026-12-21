@@ -7,9 +7,13 @@
 }
 
 .heading{
-    color:aquamarine;
+   color:white;
+    text-decorations:none;
 }
 
+.page-header{
+    background-color:aquarine;
+}
 .user-name{
     color: rgb(0, 153, 255)
 }
